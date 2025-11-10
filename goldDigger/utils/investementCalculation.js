@@ -1,4 +1,5 @@
-export function investementCalculation(investAmount,currentPrice){
-    const ouncesRecieved = investAmount / currentPrice
+
+export  function investementCalculation(investedAmount,price){
+    const ouncesRecieved = investedAmount/price
     return ouncesRecieved
 }

@@ -5,7 +5,7 @@ import { sendResponse } from './utils/sendResponse.js'
 import { getContentType } from './utils/getContentType.js' 
 import { getCurrentPrice } from './utils/getCurrentPrice.js'
 import { investementCalculation } from './utils/investementCalculation.js';
-import { investementHandler  } from './public/handlers/investementHandler.js';
+import { investementHandler  } from './handlers/investementHandler.js';
 
 
 const PORT = 8000;
@@ -13,7 +13,7 @@ const PORT = 8000;
 
 
 const server = http.createServer(async (req,res)=>{
-    if(!req.url.startsWith('/price')){
+    if(!req.url.startsWith('/price') && !req.url.startsWith('/investAmount')){
     try{
     const dirname = import.meta.dirname
 
@@ -41,14 +41,12 @@ const server = http.createServer(async (req,res)=>{
         sendResponse(res,200,'application/json',JSON.stringify({price : currentPrice}))
 
     }
-
-    else if(req.url.startsWith('/investAmount') && req.method === "GET"){
-
-        const ouncesRecived = investementCalculation();
-        sendResponse(res,200,'application/json',JSON.stringify({ouncesAmount : ouncesRecived}))
-    }
+    
     else if(req.url.startsWith('/investAmount') && req.method === "POST"){
-        investementHandler(req,res)
+        const {investedAmount} = await investementHandler(req,res)
+        const price = getCurrentPrice()
+        const ouncesReceived = investementCalculation(investedAmount,price)
+        sendResponse(res, 200, 'application/json', JSON.stringify({ ouncesReceived }));
     }
 })
 

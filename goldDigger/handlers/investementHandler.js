@@ -1,9 +1,9 @@
 export async function investementHandler(req,res){
    let body = ''
-   for await(let chunk of req){
-    body += chunk
+   for await(let chunks of req){
+    body += chunks
    }
 
-   const amount = JSON.parse(body)
-   return amount
+   const data = JSON.parse(body)
+   return data
 }

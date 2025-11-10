@@ -17,16 +17,9 @@ const max = 4002.89
     
 }
 
-const randomNumInterval = setInterval(updatedPrice,20000)
+const randomNumInterval = setInterval(updatedPrice,2000)
 
-async function investAmount(){
-    try{
-    const response = await fetch('/investAmount')
-    const data = await response.json()
-    }catch(err){
-        console.log("Error")
-    }
-}
+
 
 function calculateOunces (){investBtn.addEventListener('click',async function(e){
     e.preventDefault()
@@ -36,8 +29,8 @@ function calculateOunces (){investBtn.addEventListener('click',async function(e)
         headers:{'Content-Type' : 'application/json'},
         body : JSON.stringify({investedAmount : amount})
     })
-    const data = response.json()
-    console.log(data,"POST")
+    const data = await response.json()
+    console.log(data)
 })}
 
 closeOutputDialog.addEventListener('click',function(){
@@ -47,10 +40,5 @@ closeOutputDialog.addEventListener('click',function(){
 calculateOunces()
 updatedPrice()
 
- const bounseounces = Number(investAmount.value) / Number(priceDisplay.textContent)
-    const outputInvestment = document.getElementById('outputInvestment')
-    ouncesRecived.textContent = bounseounces
-    outputInvestment.textContent = Number(investAmount.value)
-    outputDialog.style.display = "inline";
-   
+
 
